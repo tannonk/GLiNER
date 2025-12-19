@@ -1279,6 +1279,9 @@ class BaseEncoderGLiNER(BaseGLiNER):
 
         all_entities = []
         for i, output in enumerate(outputs):
+            if not tokens[i]: # FIX empty input case for models like knowledgator/gliner-x-base
+                all_entities.append([])
+                continue
             start_token_idx_to_text_idx = all_start_token_idx_to_text_idx[i]
             end_token_idx_to_text_idx = all_end_token_idx_to_text_idx[i]
             entities = []
